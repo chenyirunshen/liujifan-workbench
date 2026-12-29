@@ -186,7 +186,7 @@
       .plat p{margin:3px 0 0;color:#c9d6ee;font-size:.87rem;line-height:1.55}
       .plat .id{font-family:ui-monospace,Menlo,monospace;color:#f3c96b;font-size:.92rem;letter-spacing:.02em}
       .plat .soon{display:inline-block;margin-top:7px;font-size:.75rem;color:#f3c96b;border:1px dashed rgba(243,201,107,.55);border-radius:999px;padding:2px 10px}
-      .copy-btn{margin-top:9px;background:#f3c96b;color:#2a1c05;border:none;border-radius:999px;padding:7px 16px;font-weight:700;font-size:.86rem;cursor:pointer;font-family:inherit}
+      .copy-btn{display:inline-block;margin-top:9px;background:#f3c96b;color:#2a1c05;border:none;border-radius:999px;padding:7px 16px;font-weight:700;font-size:.86rem;cursor:pointer;font-family:inherit;text-decoration:none}
       .copy-btn:active{transform:scale(.97)}
       .follow-note{margin:22px 0 0;color:#c9d6ee;font-size:.9rem;text-align:center}
 
@@ -203,6 +203,30 @@
       .book-note h3{font-size:1.15rem}
       .book-note p{color:var(--ink-soft);margin:4px 0 0;font-size:.95rem}
       .book-note .reading{display:inline-block;background:var(--pink-soft);border-radius:999px;padding:2px 12px;font-size:.8rem;font-weight:700;margin-bottom:6px}
+
+      /* reading system */
+      .system{background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:28px 26px}
+      .sys-grid{display:grid;grid-template-columns:1fr 1fr;gap:28px}
+      .sys-block h3{font-size:1.12rem;margin-bottom:8px}
+      .sys-block p{margin:0;color:var(--ink-soft);font-size:.95rem}
+      .sys-block p b{color:var(--ink)}
+      .sys-nums{display:flex;gap:24px;flex-wrap:wrap;margin-bottom:14px}
+      .sys-nums div b{font-family:"Noto Serif SC",serif;font-size:1.7rem;display:block;line-height:1.15;color:var(--wood)}
+      .sys-nums div span{color:var(--ink-soft);font-size:.84rem}
+      .sys-tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+      .sys-tags span{background:var(--pink-soft);color:var(--ink);border-radius:999px;padding:4px 13px;font-size:.88rem;font-weight:500}
+      .sys-method{margin-top:28px;padding-top:24px;border-top:1px dashed var(--line)}
+      .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:16px}
+      .step{background:var(--surface2);border:1px solid var(--line);border-radius:14px;padding:16px}
+      .step .n{display:inline-flex;align-items:center;justify-content:center;width:28px;height:28px;border-radius:50%;background:var(--navy);color:#fff;font-weight:700;font-size:.9rem;margin-bottom:9px}
+      @media (prefers-color-scheme: dark){ .step .n{background:#2e4a7d} }
+      .step h4{margin:0 0 4px;font-family:"Noto Serif SC",serif;font-size:1.02rem}
+      .step p{margin:0;color:var(--ink-soft);font-size:.9rem}
+      .sys-core{margin-top:28px;padding-top:24px;border-top:1px dashed var(--line)}
+      .core-books{display:flex;flex-wrap:wrap;gap:9px;margin-top:14px}
+      .core-books span{font-family:"Noto Serif SC",serif;font-weight:700;border:1px solid var(--line);background:var(--surface2);border-radius:10px;padding:8px 15px;font-size:.98rem}
+      @media (max-width:820px){ .sys-grid{grid-template-columns:1fr} }
+      @media (max-width:560px){ .steps{grid-template-columns:1fr} .system{padding:24px 18px} }
 
       /* mentors */
       .mentors{display:grid;grid-template-columns:1fr 1fr;gap:16px}
@@ -228,7 +252,8 @@
       footer .big{font-size:clamp(1.6rem,4.6vw,2.3rem);color:var(--wood)}
       footer p{color:var(--ink-soft);margin:8px 0 0;font-size:.92rem}
       footer .plats{margin-top:16px;display:flex;justify-content:center;flex-wrap:wrap;gap:8px}
-      footer .plats span{border:1px solid var(--line);background:var(--surface);border-radius:999px;padding:4px 14px;font-size:.85rem;color:var(--ink-soft)}
+      footer .plats span,footer .plats a{border:1px solid var(--line);background:var(--surface);border-radius:999px;padding:4px 14px;font-size:.85rem;color:var(--ink-soft);text-decoration:none}
+      footer .plats a{color:var(--wood);font-weight:700}
 
       /* mobile bottom bar */
       .bottom-bar{display:none}
@@ -278,6 +303,7 @@
         <a href="#columns">栏目</a>
         <a href="#works">作品</a>
         <a href="#books" class="hide-s">书单</a>
+        <a href="#system" class="hide-s">读书系统</a>
         <a href="#mentors" class="hide-s">偷师</a>
         <a href="#follow" class="follow">关注凡哥</a>
       </div>
@@ -309,7 +335,7 @@
             <a href="#follow"><i style="background:#161823"></i>抖音</a>
             <a href="#follow"><i style="background:#07c160"></i>公众号</a>
             <a href="#follow"><i style="background:#ff2442"></i>小红书</a>
-            <a href="#follow"><i style="background:#00a1d6"></i>Bilibili</a>
+            <a href="https://space.bilibili.com/434524064?spm_id_from=333.1007.0.0" target="_blank" rel="noopener"><i style="background:#00a1d6"></i>Bilibili</a>
             <a href="#follow"><i style="background:#c4302b"></i>YouTube</a>
             <a href="#follow"><i style="background:#555"></i>X</a>
           </div>
@@ -518,8 +544,8 @@
                 </span>
                 <div>
                   <h3>Bilibili</h3>
-                  <p>完整版动画短片和陪读长视频放这里。搜「努力学习的凡哥」。</p>
-                  <span class="soon">直达链接整理中</span>
+                  <p>完整版动画短片和陪读长视频放这里，点下面直达凡哥的 B 站空间。</p>
+                  <a class="copy-btn" href="https://space.bilibili.com/434524064?spm_id_from=333.1007.0.0" target="_blank" rel="noopener">去 B 站关注 →</a>
                 </div>
               </article>
               <article class="plat">
@@ -567,8 +593,63 @@
         </div>
       </section>
 
+      <section id="system" class="reveal">
+        <div class="sec-head"><span class="no">06</span><h2>凡哥的读书系统</h2></div>
+        <p class="sec-sub">书不是读完就完了。凡哥给自己搭了一套笨办法：读之前有书单，读的时候拆书，读完还得能讲出来。讲不出来，就等于没读。</p>
+        <div class="system">
+          <div class="sys-grid">
+            <div class="sys-block">
+              <h3>这几年，读了些什么</h3>
+              <div class="sys-nums">
+                <div><b>157 本</b><span>书单里一共</span></div>
+                <div><b>约 125 本</b><span>已经读完</span></div>
+                <div><b>13 位</b><span>给自己请的导师</span></div>
+              </div>
+              <p>口味挺杂，但主要扎在这几堆里。说白了，就是想<b>搞懂人、搞懂社会，也搞懂自己</b>。</p>
+              <div class="sys-tags">
+                <span>社会学</span><span>新闻传播</span><span>经济学</span><span>哲学</span><span>心理学</span>
+              </div>
+            </div>
+            <div class="sys-block">
+              <h3>给自己请了 13 位导师</h3>
+              <p>不是真拜师，是把 13 位特别佩服的人当成自己的导师——比如<b>毛泽东、王阳明</b>。平时遇到拿不准的事，就先想一想：<b>要是他，会怎么看、会怎么做？</b>想不通的时候，就去翻他们的书。</p>
+              <p style="margin-top:10px">导师不用多，关键是真能管住自己、推着自己往前走。</p>
+            </div>
+          </div>
+          <div class="sys-method sys-block">
+            <h3>读完一本书，只留一张费曼卡</h3>
+            <p>先用<b>拆书速读</b>抓住一本书的骨架，读完再逼自己填一张卡。填不出来，说明还没真读懂，回去再翻。</p>
+            <div class="steps">
+              <div class="step">
+                <span class="n">1</span>
+                <h4>一句话主张</h4>
+                <p>这本书到底想说什么？一句话说清，说不清就是没抓住。</p>
+              </div>
+              <div class="step">
+                <span class="n">2</span>
+                <h4>30 秒故事</h4>
+                <p>用半分钟讲个小故事，把道理讲活，别人一听就懂。</p>
+              </div>
+              <div class="step">
+                <span class="n">3</span>
+                <h4>一个行动</h4>
+                <p>落到自己身上：明天就能做的一件小事，做完才算数。</p>
+              </div>
+            </div>
+          </div>
+          <div class="sys-core sys-block">
+            <h3>如果只推荐六本</h3>
+            <p>这几本是凡哥反复翻的，栏目里也会一本一本慢慢讲给你听。</p>
+            <div class="core-books">
+              <span>《道德经》</span><span>《置身事内》</span><span>《乡土中国》</span>
+              <span>《娱乐至死》</span><span>《我的二本学生》</span><span>《心流》</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
       <section id="mentors" class="reveal">
-        <div class="sec-head"><span class="no">06</span><h2>向高手偷师</h2></div>
+        <div class="sec-head"><span class="no">07</span><h2>向高手偷师</h2></div>
         <p class="sec-sub">知识 IP 这条路，前辈们已经走出好几种活法。凡哥不抄人，只偷招——每一招，都落到自己的栏目里。</p>
         <div class="mentors">
           <article class="mentor">
@@ -611,7 +692,7 @@
       </section>
 
       <section id="notebook" class="reveal">
-        <div class="sec-head"><span class="no">07</span><h2>今日智慧</h2></div>
+        <div class="sec-head"><span class="no">08</span><h2>今日智慧</h2></div>
         <p class="sec-sub">翻开凡哥的笔记本，看看今天偷到了什么。</p>
         <div class="notebook">
           <p class="line hand" id="wisdomLine">今天又从一本书里，偷到一点智慧。</p>
@@ -626,7 +707,7 @@
         <p class="big hand">我是凡哥，凡事慢慢想。</p>
         <p>努力学习的凡哥 · 每天偷一点智慧，慢慢变成更好的自己。</p>
         <div class="plats">
-          <span>抖音 1253261766ljf</span><span>公众号「努力学习的凡哥」</span><span>小红书</span><span>Bilibili</span><span>YouTube</span><span>X</span>
+          <span>抖音 1253261766ljf</span><span>公众号「努力学习的凡哥」</span><span>小红书</span><a href="https://space.bilibili.com/434524064?spm_id_from=333.1007.0.0" target="_blank" rel="noopener">Bilibili ↗</a><span>YouTube</span><span>X</span>
         </div>
       </div>
     </footer>
