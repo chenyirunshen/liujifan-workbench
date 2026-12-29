@@ -247,6 +247,40 @@
       .notebook .line{font-size:clamp(1.5rem,4.4vw,2.1rem);color:var(--wood);min-height:1.5em;margin:14px 0 6px}
       .notebook .from{color:var(--ink-soft);font-size:.9rem;margin:0 0 20px}
 
+      /* start here / about / now / free / timeline */
+      .start-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+      .start-card{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:22px;text-decoration:none;color:inherit;display:flex;flex-direction:column;gap:8px;transition:transform .2s ease,box-shadow .2s ease}
+      .start-card:hover{transform:translateY(-4px);box-shadow:var(--shadow-sm)}
+      .start-card .step-no{font-family:"Noto Serif SC",serif;font-weight:900;color:var(--gold);font-size:.9rem}
+      .start-card h3{font-size:1.16rem}
+      .start-card p{margin:0;color:var(--ink-soft);font-size:.94rem}
+      .start-card .go{margin-top:auto;padding-top:10px;color:var(--pink);font-weight:700;font-size:.92rem}
+      .duo{display:grid;grid-template-columns:1.15fr .85fr;gap:16px;align-items:stretch}
+      .panel{background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:26px}
+      .panel h3{font-size:1.22rem;margin-bottom:10px}
+      .panel p{color:var(--ink-soft);margin:0 0 10px;font-size:.97rem}
+      .panel p b{color:var(--ink)}
+      .panel .big-line{font-size:1.28rem;color:var(--wood);line-height:1.5;margin-bottom:12px}
+      .copy-text{background:var(--surface2);border:1px dashed var(--line);border-radius:14px;padding:16px 18px;color:var(--ink);font-size:.95rem;line-height:1.75;white-space:pre-line;margin:0 0 14px}
+      .copy-text-btn{background:var(--navy);color:#fff;border:none;border-radius:999px;padding:10px 22px;font-weight:700;font-size:.92rem;cursor:pointer;font-family:inherit}
+      @media (prefers-color-scheme: dark){ .copy-text-btn{background:#2e4a7d} }
+      .copy-text-btn:active{transform:scale(.97)}
+      .now-date{display:inline-block;background:var(--pink-soft);border-radius:999px;padding:3px 13px;font-size:.83rem;font-weight:700;margin-bottom:14px}
+      .now-list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:14px}
+      .now-list li{display:flex;gap:12px;color:var(--ink-soft);font-size:.96rem}
+      .now-list li b{color:var(--ink)}
+      .now-list .dot{flex:none;width:26px;height:26px;border-radius:50%;background:var(--surface2);border:1px solid var(--line);display:flex;align-items:center;justify-content:center;color:var(--gold);font-size:.8rem;margin-top:2px}
+      .timeline{list-style:none;margin:6px 0 0;padding:0 0 0 18px;border-left:2px solid var(--line);display:flex;flex-direction:column;gap:18px}
+      .timeline li{position:relative;color:var(--ink-soft);font-size:.95rem}
+      .timeline li::before{content:"";position:absolute;left:-25px;top:7px;width:12px;height:12px;border-radius:50%;background:var(--gold);border:3px solid var(--surface)}
+      .timeline time{display:block;font-size:.82rem;font-weight:700;color:var(--wood);letter-spacing:.04em}
+      .timeline b{color:var(--ink)}
+      .free-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+      .free-note{margin:18px 0 0;text-align:center;color:var(--ink-soft);font-size:.95rem}
+      .free-note a{color:var(--pink);font-weight:700;text-decoration:none}
+      .free-note a:hover{text-decoration:underline}
+      @media (max-width:820px){ .start-grid{grid-template-columns:1fr} .duo{grid-template-columns:1fr} .free-grid{grid-template-columns:1fr} .panel{padding:22px 18px} }
+
       footer{margin-top:56px;border-top:1px solid var(--line);background:var(--bg2)}
       footer .wrap{padding-top:34px;padding-bottom:44px;text-align:center}
       footer .big{font-size:clamp(1.6rem,4.6vw,2.3rem);color:var(--wood)}
@@ -300,10 +334,12 @@
     <nav aria-label="页面导航">
       <div class="wrap">
         <span class="brand">努力学习的<span>凡哥</span></span>
+        <a href="#start">从这里开始</a>
         <a href="#columns">栏目</a>
         <a href="#works">作品</a>
+        <a href="#now" class="hide-s">现在</a>
+        <a href="#free" class="hide-s">免费带走</a>
         <a href="#books" class="hide-s">书单</a>
-        <a href="#system" class="hide-s">读书系统</a>
         <a href="#mentors" class="hide-s">偷师</a>
         <a href="#follow" class="follow">关注凡哥</a>
       </div>
@@ -366,6 +402,73 @@
     </div>
 
     <main class="wrap">
+      <section id="start" class="reveal">
+        <div class="sec-head"><span class="no">✦</span><h2>从这里开始</h2></div>
+        <p class="sec-sub">第一次来，不用从头翻到尾。先看这三样，十分钟就知道凡哥在干什么、值不值得坐下来。</p>
+        <div class="start-grid">
+          <a class="start-card" href="#works">
+            <span class="step-no">第一站 · 先看</span>
+            <h3>首支视频《今天偷到一点智慧》</h3>
+            <p>12 秒认识凡哥：翻开书，智慧星星飘出来，记进笔记本。招牌开场和结尾都在里面。</p>
+            <span class="go">去作品墙播放 →</span>
+          </a>
+          <a class="start-card" href="#free">
+            <span class="step-no">第二站 · 拿书单</span>
+            <h3>如果只推荐六本书</h3>
+            <p>《道德经》《置身事内》《乡土中国》……这六本是凡哥反复翻的，栏目里会一本本讲。</p>
+            <span class="go">免费带走书单 →</span>
+          </a>
+          <a class="start-card" href="#free">
+            <span class="step-no">第三站 · 学方法</span>
+            <h3>费曼卡：读完只留一张卡</h3>
+            <p>一句话主张、30 秒故事、一个行动。填不出来，就说明还没真读懂——模板直接抄走用。</p>
+            <span class="go">复制费曼卡模板 →</span>
+          </a>
+        </div>
+      </section>
+
+      <section id="about" class="reveal">
+        <div class="sec-head"><span class="no">✦</span><h2>10 秒认识凡哥</h2></div>
+        <p class="sec-sub">赶时间的话，看这一段就够了。</p>
+        <div class="duo">
+          <article class="panel">
+            <p class="big-line hand">朋友，且坐。我是凡哥。</p>
+            <p>我长期就讲一件事：<b>读书，把书里的好想法讲成人话</b>。每天从一本书里偷一点智慧，记进笔记本，再用短视频和长文讲给你听。</p>
+            <p>这几年攒下的书单有 <b>157 本，已经读完约 125 本</b>，还给自己请了 13 位导师。读得不算快，但每一本都想读出点能用上的东西。</p>
+            <p>不灌鸡汤，不端着。你要是也想慢慢把书读下去，坐这儿，咱一起。</p>
+          </article>
+          <article class="panel">
+            <h3>官方简介</h3>
+            <p>想把凡哥介绍给朋友？这段直接复制，不用自己编。</p>
+            <p class="copy-text" id="bioText">「努力学习的凡哥」是一个读书学习类个人 IP：每天从一本书里偷一点智慧，用短视频和长文把书里的好想法讲成人话。书单 157 本、已读完约 125 本。开场是「朋友，且坐」，结尾是「我是凡哥，凡事慢慢想」。</p>
+            <button class="copy-text-btn" type="button" data-copy-target="bioText" data-copy-label="复制官方简介">复制官方简介</button>
+          </article>
+        </div>
+      </section>
+
+      <section id="now" class="reveal">
+        <div class="sec-head"><span class="no">✦</span><h2>现在在做什么</h2></div>
+        <p class="sec-sub">这一页不写计划表，只写眼下真正在做的事。做完了，就换下一批。</p>
+        <div class="duo">
+          <article class="panel">
+            <span class="now-date">更新于 2026-12-29</span>
+            <ul class="now-list">
+              <li><span class="dot" aria-hidden="true">▶</span><span><b>把首支视频做成长期栏目。</b>《今天偷到一点智慧》已经完成，正在往「每天一期」的节奏上靠。</span></li>
+              <li><span class="dot" aria-hidden="true">✦</span><span><b>整理核心书单。</b>先把反复翻的那六本理出来，之后在栏目里一本一本慢慢讲。</span></li>
+              <li><span class="dot" aria-hidden="true">⌂</span><span><b>完善这个自媒体空间。</b>主页刚上线，六个平台的入口正在一个个接进来，方便你在哪儿都能找到凡哥。</span></li>
+            </ul>
+          </article>
+          <article class="panel" id="updates">
+            <h3>最新动态</h3>
+            <ul class="timeline">
+              <li><time datetime="2026-12-29">2026-12-29</time><b>个人 IP 主页上线</b>——栏目、作品墙、书单和关注入口都有了自己的家。</li>
+              <li><time datetime="2026-12-29">2026-12-29</time><b>首支视频《今天偷到一点智慧》完成</b>，已经贴到<a href="#works" style="color:var(--pink);font-weight:700;text-decoration:none">作品墙</a>上，点开就能看。</li>
+              <li><time datetime="2026-12-29">2026-12-29</time><b>Bilibili 入口开通</b>，<a href="https://space.bilibili.com/434524064?spm_id_from=333.1007.0.0" target="_blank" rel="noopener" style="color:var(--pink);font-weight:700;text-decoration:none">点这里直达凡哥的 B 站空间</a>。</li>
+            </ul>
+          </article>
+        </div>
+      </section>
+
       <section id="character" class="reveal">
         <div class="sec-head"><span class="no">01</span><h2>形象档案</h2></div>
         <p class="sec-sub">一眼就能认出来的几个标志：帽子、眼镜、拼色连帽衫，还有那间永远亮着台灯的书房。</p>
@@ -505,6 +608,35 @@
           <div id="workMain"></div>
           <div class="work-list" id="workList"></div>
         </div>
+      </section>
+
+      <section id="free" class="reveal">
+        <div class="sec-head"><span class="no">✦</span><h2>免费带走</h2></div>
+        <p class="sec-sub">不用留邮箱，不用填表。这两样直接复制走，拿去就能用——用上了，回来跟凡哥说一声就行。</p>
+        <div class="free-grid">
+          <article class="panel">
+            <h3>核心书单 · 只推荐六本</h3>
+            <p>从 157 本书单里挑出来反复翻的六本，先读哪本都行。</p>
+            <p class="copy-text" id="coreBooksText">凡哥的核心书单（只推荐六本）
+《道德经》
+《置身事内》
+《乡土中国》
+《娱乐至死》
+《我的二本学生》
+《心流》</p>
+            <button class="copy-text-btn" type="button" data-copy-target="coreBooksText" data-copy-label="复制核心书单">复制核心书单</button>
+          </article>
+          <article class="panel">
+            <h3>费曼卡模板</h3>
+            <p>读完一本书，逼自己填完这张卡。填不出来，回去再翻。</p>
+            <p class="copy-text" id="feynmanText">费曼卡 · 《书名》
+1. 一句话主张：这本书到底想说什么？
+2. 30 秒故事：用半分钟讲个小故事，把道理讲活。
+3. 一个行动：明天就能做的一件小事，做完才算数。</p>
+            <button class="copy-text-btn" type="button" data-copy-target="feynmanText" data-copy-label="复制费曼卡模板">复制费曼卡模板</button>
+          </article>
+        </div>
+        <p class="free-note">书单和模板会随着栏目更新慢慢长大。想第一时间收到新版，<a href="#follow">关注公众号「努力学习的凡哥」</a>，扫下面的二维码就行。</p>
       </section>
 
       <section id="follow" class="reveal">
@@ -854,6 +986,34 @@
         } else { fallback(); }
       });
 
+      // 一键复制（官方简介 / 核心书单 / 费曼卡模板）
+      document.querySelectorAll("[data-copy-target]").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          var el = document.getElementById(btn.getAttribute("data-copy-target"));
+          if (!el) return;
+          var text = el.textContent.trim();
+          var label = btn.getAttribute("data-copy-label") || btn.textContent;
+          function done() {
+            btn.textContent = "已复制，拿去用吧";
+            setTimeout(function () { btn.textContent = label; }, 2600);
+          }
+          function fallback() {
+            var ta = document.createElement("textarea");
+            ta.value = text;
+            ta.style.position = "fixed";
+            ta.style.opacity = "0";
+            document.body.appendChild(ta);
+            ta.select();
+            try { document.execCommand("copy"); done(); }
+            catch (e) { btn.textContent = "长按上面的文字复制"; }
+            document.body.removeChild(ta);
+          }
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(text).then(done, fallback);
+          } else { fallback(); }
+        });
+      });
+
       // 栏目筛选（只管栏目区的按钮，别误伤作品墙的平台筛选）
       var chips = document.querySelectorAll("#colChips .chip");
       var cards = document.querySelectorAll("#colGrid .col");
@@ -961,7 +1121,7 @@
             }
           });
         }, { rootMargin: "-30% 0px -55% 0px" });
-        ["columns", "works", "books", "mentors", "follow"].forEach(function (id) {
+        ["start", "columns", "works", "now", "free", "books", "mentors", "follow"].forEach(function (id) {
           var el = document.getElementById(id);
           if (el) navIO.observe(el);
         });
